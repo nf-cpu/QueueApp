@@ -1,3 +1,5 @@
+using System.Security;
+
 namespace QueueApp.Tests;
 
 public class SchedulerTests
@@ -52,5 +54,12 @@ public class SchedulerTests
         var scheduler = new Scheduler();
         var fee = scheduler.Cancel(2, 4, 8 * 60);
         Assert.Equal(-1, fee);
+    }
+    [Fact]
+    public void Book_LastSlotOfDay_IsBooked()
+    {
+        var rules= new SlotRules();
+        var result = rules.IsValidSlot(1, 940);
+        Assert.True(result);
     }
 }

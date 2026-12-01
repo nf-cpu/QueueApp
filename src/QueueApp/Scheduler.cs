@@ -4,7 +4,6 @@ public class Scheduler
 {
     public const int MaxFutureAppointments = 2;
     public const int MinutesPerDay = 24 * 60;
-
     private ClientRegistry clients;
     private Calendar calendar;
     private SlotRules rules;
