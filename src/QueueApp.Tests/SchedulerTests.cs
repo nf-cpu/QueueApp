@@ -107,4 +107,12 @@ public class SchedulerTests
         var result = scheduler.Cancel(1, 2, 600);
         Assert.Equal(0, result);
     }
+    [Fact]
+    public void Book_OtherClerkFreeAtSameTime_IsBooked()
+    {
+        var scheduler = new Scheduler();
+        scheduler.Book(1, 1, 2, 540);
+        var result = scheduler.Book(8, 2, 2, 540);
+        Assert.Equal(BookingResult.Booked, result);
+    }
 }
