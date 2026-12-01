@@ -32,7 +32,7 @@ public class WaitingList
     public int Dequeue()
     {
         int first = clientIds[0];
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < count-1; i++)
         {
             clientIds[i] = clientIds[i + 1];
         }

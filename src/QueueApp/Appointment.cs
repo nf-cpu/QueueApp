@@ -50,7 +50,7 @@ public class Appointment
     public string GetTimeText()
     {
         int hours = minute / 60;
-        int minutes = minute - hours;
+        int minutes = minute %60;
         return hours.ToString("00") + ":" + minutes.ToString("00");
     }
 }
