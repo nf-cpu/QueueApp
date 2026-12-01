@@ -66,7 +66,21 @@ public class SchedulerTests
     public void GetTimeText_ShowsHoursAndMinutes()
     {
         var appointment = new Appointment(clientId: 1, clerk: 1, day: 2, minute: 540);
-       string result=appointment.GetTimeText();
-        Assert.Equal("09:00",result);
+        string result = appointment.GetTimeText();
+        Assert.Equal("09:00", result);
+    }
+    [Theory]
+    [InlineData(2000, 0)]  
+    [InlineData(1440, 0)] 
+    [InlineData(1439, 30)] 
+    [InlineData(60, 30)]   
+    [InlineData(0, -1)]   
+    public void CalculateFee_TestCases(int minutesBefore, int expectedFee)
+    {
+        var policy = new CancellationPolicy();
+
+        int actualFee = policy.CalculateFee(minutesBefore);
+
+        Assert.Equal(expectedFee, actualFee);
     }
 }
