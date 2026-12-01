@@ -63,7 +63,12 @@ public class Calendar
         for (int i = 0; i < count; i++)
         {
             Appointment a = appointments[i];
-            if (a.GetClientId() == clientId && a.GetDay() >= nowDay)
+
+            // המרת הזמן של הפגישה והזמן הנוכחי לדקות כלליות (יום כפול 1440 דקות + דקות ביום)
+            int appointmentTotalMinutes = a.GetDay() * 1440 + a.GetMinute();
+            int nowTotalMinutes = nowDay * 1440 + nowMinute;
+
+            if (a.GetClientId() == clientId && appointmentTotalMinutes > nowTotalMinutes)
             {
                 result++;
             }

@@ -70,11 +70,11 @@ public class SchedulerTests
         Assert.Equal("09:00", result);
     }
     [Theory]
-    [InlineData(2000, 0)]  
-    [InlineData(1440, 0)] 
-    [InlineData(1439, 30)] 
-    [InlineData(60, 30)]   
-    [InlineData(0, -1)]   
+    [InlineData(2000, 0)]
+    [InlineData(1440, 0)]
+    [InlineData(1439, 30)]
+    [InlineData(60, 30)]
+    [InlineData(0, -1)]
     public void CalculateFee_TestCases(int minutesBefore, int expectedFee)
     {
         var policy = new CancellationPolicy();
@@ -82,5 +82,15 @@ public class SchedulerTests
         int actualFee = policy.CalculateFee(minutesBefore);
 
         Assert.Equal(expectedFee, actualFee);
+    }
+    [Fact]
+    public void Book_PastAppointmentToday_DoesNotCountTowardLimit()
+    {
+        var scheduler = new Scheduler();
+        scheduler.Book(8, 1, 1, 540);
+        scheduler.SetNow(1, 720);
+        scheduler.Book(8, 1, 3, 480);
+        var result = scheduler.Book(8, 2, 3, 500);
+        Assert.Equal(BookingResult.Booked, result);
     }
 }
