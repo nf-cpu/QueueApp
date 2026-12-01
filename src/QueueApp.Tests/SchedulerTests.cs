@@ -53,4 +53,13 @@ public class SchedulerTests
         var fee = scheduler.Cancel(2, 4, 8 * 60);
         Assert.Equal(-1, fee);
     }
+    [Fact]
+    public void Book_LastSlotOfDay_IsBooked()
+    {
+        var rules = new SlotRules();
+        int clerk = 1;
+        int minute = 15 * 60 + 40;
+        bool result=rules.IsValidSlot(clerk, minute);
+        Assert.True(result);
+    }
 }
