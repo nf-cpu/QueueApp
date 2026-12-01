@@ -126,4 +126,23 @@ public class Scheduler
         }
         return fee;
     }
+        public int GetNextFree(int clerk, int day)
+    {
+        for (int minute = SlotRules.OpenTime; minute < SlotRules.CloseTime; minute += SlotRules.SlotLength)
+        {
+            if (!rules.IsValidSlot(clerk, minute))
+            {
+                continue;
+            }
+            if (day * MinutesPerDay + minute <= nowDay * MinutesPerDay + nowMinute)
+            {
+                continue;
+            }
+            if (calendar.FindAt(clerk, day, minute) == null)
+            {
+                return minute;
+            }
+        }
+        return -1;
+    }
 }

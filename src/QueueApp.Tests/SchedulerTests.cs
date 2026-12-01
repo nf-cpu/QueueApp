@@ -117,6 +117,30 @@ public class SchedulerTests
         Assert.Equal(BookingResult.Booked, result);
     }
 
+    [Fact]
+    public void GetNextFree_SkipsTakenSlots()
+    {
+        var scheduler = new Scheduler();
+        scheduler.Book(8, 1, 3, 8 * 60);
+        scheduler.Book(7, 1, 3, 8 * 60 + 20);
+        Assert.Equal(8 * 60 + 40, scheduler.GetNextFree(1, 3));
+    }
+
+    [Fact]
+    public void GetNextFree_SkipsTimesThatPassed()
+    {
+        var scheduler = new Scheduler();
+        scheduler.SetNow(3, 9 * 60);
+        Assert.Equal(9 * 60 + 20, scheduler.GetNextFree(1, 3));
+    }
+
+    [Fact]
+    public void GetNextFree_NothingLeft_ReturnsMinusOne()
+    {
+        var scheduler = new Scheduler();
+        scheduler.SetNow(3, 15 * 60 + 40);
+        Assert.Equal(-1, scheduler.GetNextFree(1, 3));
+    }
 }
 
 
