@@ -126,4 +126,30 @@ public class Scheduler
         }
         return fee;
     }
+    public int FindNextFreeSlot(int clerk, int day, int fromMinute)
+    {
+        // רצים על כל הדקות ביממה מ־0 ועד סוף היום
+        for (int minute = 0; minute < 24 * 60; minute++)
+        {
+            // 1. בדיקה שהזמן תקין עבור הפקיד
+            if (!rules.IsValidSlot(clerk, minute))
+            {
+                continue;
+            }
+
+            // 2. בדיקה שהזמן אינו בעבר ביחס לזמן הנוכחי
+            bool isPast = (day * MinutesPerDay + minute) <= (nowDay * MinutesPerDay + nowMinute);
+            if (isPast)
+            {
+                continue;
+            }
+
+            // 3. בדיקה שאין כבר תור קבוע אצל הפקיד הזה בזמן הזה
+            if (calendar.FindAt(clerk, day, minute) == null)
+            {
+                return minute; // מצאנו את התור הפנוי הראשון!
+            }
+        }
+        return -1; // אם אין תורים פנויים
+    }
 }

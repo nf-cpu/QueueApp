@@ -115,4 +115,24 @@ public class SchedulerTests
         var result = scheduler.Book(8, 2, 2, 540);
         Assert.Equal(BookingResult.Booked, result);
     }
+    [Fact]
+    public void FindNextFreeSlot_ReturnsEarliestAvailable()
+    {
+        var scheduler = new Scheduler();
+        scheduler.Book(8, 1, 3, 480); 
+        scheduler.Book(7, 1, 3, 500);
+
+        int nextSlot = scheduler.FindNextFreeSlot(1, 3, 0);
+        Assert.Equal(520, nextSlot);
+    }
+
+    [Fact]
+    public void FindNextFreeSlot_ConsidersCurrentTime()
+    {
+        var scheduler = new Scheduler();
+        scheduler.SetNow(3, 605);
+
+        int nextSlot = scheduler.FindNextFreeSlot(2, 3, 605);
+        Assert.Equal(620, nextSlot);
+    }
 }
