@@ -63,7 +63,7 @@ public class Calendar
         for (int i = 0; i < count; i++)
         {
             Appointment a = appointments[i];
-            if (a.GetClientId() == clientId && a.GetDay() >= nowDay)
+            if (a.GetClientId() == clientId && a.GetDay() * 24 * 60 + a.GetMinute() > nowDay * 24 * 60 + nowMinute)
             {
                 result++;
             }
