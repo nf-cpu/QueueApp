@@ -59,7 +59,14 @@ public class SchedulerTests
         var rules = new SlotRules();
         int clerk = 1;
         int minute = 15 * 60 + 40;
-        bool result=rules.IsValidSlot(clerk, minute);
+        bool result = rules.IsValidSlot(clerk, minute);
         Assert.True(result);
+    }
+    [Fact]
+    public void GetTimeText_ShowsHoursAndMinutes()
+    {
+        var appointment = new Appointment(clientId: 1, clerk: 1, day: 2, minute: 540);
+       string result=appointment.GetTimeText();
+        Assert.Equal("09:00",result);
     }
 }
