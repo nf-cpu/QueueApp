@@ -84,6 +84,18 @@ public class SchedulerTests
         var fee = policy.CalculateFee(minutesBefore);
         Assert.Equal(expectedFee, fee);
     }
+
+    [Fact]
+    public void Book_PastAppointmentToday_DoesNotCountTowardLimit()
+    {
+        var scheduler = new Scheduler();
+        scheduler.Book(8, 1, 1, 9 * 60);
+        scheduler.SetNow(1, 12 * 60);
+        scheduler.Book(8, 1, 3, 8 * 60);
+        var result = scheduler.Book(8, 2, 3, 8 * 60 + 20);
+        Assert.Equal(BookingResult.Booked, result);
+    }
+
 }
 
 
