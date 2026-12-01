@@ -71,6 +71,19 @@ public class SchedulerTests
         var appointment = new Appointment(1, 1, 2, 9 * 60);
         Assert.Equal("09:00", appointment.GetTimeText());
     }
+
+    [Theory]
+    [InlineData(2000, 0)]
+    [InlineData(1440, 0)]
+    [InlineData(1439, 30)]
+    [InlineData(60, 30)]
+    [InlineData(0, -1)]
+    public void CalculateFee_ByMinutesBefore_ReturnsExpectedFee(int minutesBefore, int expectedFee)
+    {
+        var policy = new CancellationPolicy();
+        var fee = policy.CalculateFee(minutesBefore);
+        Assert.Equal(expectedFee, fee);
+    }
 }
 
 
