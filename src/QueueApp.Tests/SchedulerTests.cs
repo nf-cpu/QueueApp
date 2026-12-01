@@ -96,6 +96,19 @@ public class SchedulerTests
         Assert.Equal(BookingResult.Booked, result);
     }
 
+    [Fact]
+    public void Cancel_FullWaitingList_GivesSlotToFirstInLine()
+    {
+        var scheduler = new Scheduler();
+
+        var fee = scheduler.Cancel(1, 2, 10 * 60);
+
+        var appointment = scheduler.GetCalendar().FindAt(1, 2, 10 * 60);
+        Assert.Equal(0, fee);
+        Assert.Equal(2, appointment.GetClientId());
+        Assert.Equal(4, appointment.GetWaitingList().GetCount());
+    }
+
 }
 
 
