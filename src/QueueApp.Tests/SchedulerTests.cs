@@ -61,4 +61,11 @@ public class SchedulerTests
         var result = scheduler.Book(8, 1, 3, 15 * 60 + 40);
         Assert.Equal(BookingResult.Booked, result);
     }
+    [Fact]
+    public void GetTimeText_ShowsHoursAndMinutes()
+    {
+        var appointment = new Appointment(8, 1, 2, 9 * 60);
+        var text = appointment.GetTimeText();
+        Assert.Equal("09:00", text);
+    }
 }
