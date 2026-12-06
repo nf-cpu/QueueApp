@@ -4,7 +4,6 @@ public class Scheduler
 {
     public const int MaxFutureAppointments = 2;
     public const int MinutesPerDay = 24 * 60;
-
     private ClientRegistry clients;
     private Calendar calendar;
     private SlotRules rules;
@@ -36,7 +35,26 @@ public class Scheduler
         }
         calendar.Add(busy);
     }
-
+    public int FindNextFreeSlot(int clerk, int day, int fromMinute)
+    {
+        for (int minute = 0; minute < 24 * 60; minute++)
+        {
+            if (!rules.IsValidSlot(clerk, minute))
+            {
+                continue;
+            }
+            bool isPast = (day * MinutesPerDay + minute) <= (nowDay * MinutesPerDay + nowMinute);
+            if (isPast)
+            {
+                continue;
+            }
+            if (calendar.FindAt(clerk, day, minute) == null)
+            {
+                return minute; 
+            }
+        }
+        return -1; 
+    }
     public void SetNow(int day, int minute)
     {
         nowDay = day;
@@ -114,7 +132,6 @@ public class Scheduler
         {
             return -1;
         }
-
         WaitingList waiting = appointment.GetWaitingList();
         if (waiting.GetCount() > 0)
         {

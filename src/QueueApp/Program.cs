@@ -16,6 +16,7 @@ public class Program
             Console.WriteLine("3. Book an appointment");
             Console.WriteLine("4. Cancel an appointment");
             Console.WriteLine("5. Show clients");
+            Console.WriteLine("6. Next free appointment");
             Console.WriteLine("0. Exit");
             Console.Write("Choice: ");
             string choice = Console.ReadLine();
@@ -63,9 +64,20 @@ public class Program
                     Console.WriteLine(client.GetId() + "  " + client.GetName());
                 }
             }
-            else if (choice == "0")
+            else if (choice == "6")
             {
-                running = false;
+                Scheduler s = new Scheduler();
+                int clerk = ReadNumber("Clerk (1-2): ");
+                int day = ReadNumber("Day: ");
+                int minute = s.FindNextFreeSlot(clerk, day, s.GetNowMinute());
+                if (minute < 0)
+                {
+                    Console.WriteLine("No appointments available on this day");
+                }
+                else
+                {
+                    Console.WriteLine("Next free: " + FormatTime(minute));
+                }
             }
         }
     }
