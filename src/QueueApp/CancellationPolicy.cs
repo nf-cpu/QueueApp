@@ -7,7 +7,7 @@ public class CancellationPolicy
 
     public int CalculateFee(int minutesBefore)
     {
-        if (minutesBefore > FreeCancellationMinutes)
+        if (minutesBefore >= FreeCancellationMinutes)
         {
             return 0;
         }

@@ -69,4 +69,17 @@ public class SchedulerTests
         string actual = appointment.GetTimeText();
         Assert.Equal("09:00", actual);
     }
+    [Theory]
+    [InlineData(2000, 0)]
+    [InlineData(1440, 0)]
+    [InlineData(1439, 30)]
+    [InlineData(60, 30)]
+    [InlineData(0, 30)]
+    public void CalculateFee_ReturnsExpectedFeeByMinutesBefore(int minutesBefore, int expectedFee)
+    {
+        var c = new CancellationPolicy();
+       var actualFee= c.CalculateFee(minutesBefore);
+        Assert.Equal(expectedFee, actualFee);
+
+}
 }
