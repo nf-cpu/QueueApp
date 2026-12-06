@@ -11,7 +11,7 @@ public class CancellationPolicy
         {
             return 0;
         }
-        if (minutesBefore >= 0)
+        if (minutesBefore > 0)
         {
             return LateFee;
         }

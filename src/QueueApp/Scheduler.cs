@@ -113,7 +113,6 @@ public class Scheduler
         {
             return -1;
         }
-
         WaitingList waiting = appointment.GetWaitingList();
         if (waiting.GetCount() > 0)
         {
