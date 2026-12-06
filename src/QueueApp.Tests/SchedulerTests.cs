@@ -103,5 +103,13 @@ public class SchedulerTests
         Assert.Equal(2, appt.GetClientId());
         Assert.Equal(4, appt.GetWaitingList().GetCount());
     }
+    [Fact]
+
+    public void Book_OtherClerkFreeAtSameTime_IsBooked()
+    {
+        var s = new Scheduler();
+        var result = s.Book(8, 2, 2, 540);
+        Assert.Equal( BookingResult.Booked,result);
+    }
 }
 
