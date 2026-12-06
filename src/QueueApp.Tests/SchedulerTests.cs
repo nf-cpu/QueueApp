@@ -82,4 +82,13 @@ public class SchedulerTests
         Assert.Equal(expectedFee, actualFee);
 
 }
+    [Fact]
+    public void Book_PastAppointmentToday_DoesNotCountTowardLimit()
+    {
+        var c = new Calendar(5);
+        c.Add(new Appointment(clientId: 8, clerk: 1, day: 1, minute: 600));
+        c.Add(new Appointment(clientId: 8, clerk: 1, day: 1, minute: 800));
+        var result = c.CountFutureForClient(8, 1, 720);
+        Assert.Equal(1, result);
+    }
 }
