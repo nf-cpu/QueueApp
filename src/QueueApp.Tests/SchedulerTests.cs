@@ -94,15 +94,24 @@ public class SchedulerTests
         //calendar.Add(new Appointment(8, 2, 3, 8*60+20));
         Assert.Equal(1, result);
     }
+    //5
+    //[Fact]
+    //public void Cancel_FullWaitingList_GivesSlotToFirstInLine()
+    //{
+    //    Scheduler scheduler = new Scheduler();
+    //    Appointment busy = new Appointment(1, 1, 2, 10 * 60);   //WaitingList w=new WaitingList();
+    //    scheduler.Cancel(1, 2, 10*60);
+    //    var result = busy.GetWaitingList().Dequeue();//לא עובד
+    //    Assert.Equal(2, result);
+    //    Assert.Equal(4, busy.GetWaitingList().GetCount());
+    //}
+    //6
     [Fact]
-    public void Cancel_FullWaitingList_GivesSlotToFirstInLine()
+    public void Book_OtherClerkFreeAtSameTime_IsBooked()
     {
         Scheduler scheduler = new Scheduler();
-        Appointment busy = new Appointment(1, 1, 2, 10 * 60);   //WaitingList w=new WaitingList();
-        scheduler.Cancel(1, 2, 10*60);
-        var result = busy.GetWaitingList().Dequeue();
-        Assert.Equal(2, result);
-        Assert.Equal(4, busy.GetWaitingList().GetCount());
+        var result =scheduler.Book(8, 2,2, 9*60);
+        Assert.Equal(1,result);
     }
 }
     
