@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace QueueApp.Tests;
 
 public class SchedulerTests
@@ -80,6 +82,16 @@ public class SchedulerTests
         CancellationPolicy c=new CancellationPolicy();
         var result = c.CalculateFee(minute);
         Assert.Equal(expected, result);
+    }
+    [Fact]
+    public void Book_PastAppointmentToday_DoesNotCountTowardLimit()
+    {
+        Calendar calendar = new Calendar(200);
+        calendar.Add(new Appointment(8, 1, 1, 9*60));
+        calendar.Add(new Appointment(8, 1, 3, 8*60));
+        var result= calendar.CountFutureForClient(8,1,12*60);
+        //calendar.Add(new Appointment(8, 2, 3, 8*60+20));
+        Assert.Equal(1, result);
     }
 }
     
