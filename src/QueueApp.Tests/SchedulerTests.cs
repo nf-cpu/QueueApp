@@ -69,5 +69,17 @@ public class SchedulerTests
          var result =a.GetTimeText();
         Assert.Equal(expected,result);
     }
+    [Theory]
+    [InlineData(2000,0)]
+    [InlineData(1440, 0)]
+    [InlineData(1439, 30)]
+    [InlineData(60, 30)]
+    [InlineData(0, -1)]
+    public void CalculateFee_Edges(int minute, int expected)
+    {
+        CancellationPolicy c=new CancellationPolicy();
+        var result = c.CalculateFee(minute);
+        Assert.Equal(expected, result);
+    }
 }
     
