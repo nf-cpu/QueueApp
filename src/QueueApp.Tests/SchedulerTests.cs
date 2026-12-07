@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Net.WebSockets;
 
 namespace QueueApp.Tests;
 
@@ -92,6 +93,16 @@ public class SchedulerTests
         var result= calendar.CountFutureForClient(8,1,12*60);
         //calendar.Add(new Appointment(8, 2, 3, 8*60+20));
         Assert.Equal(1, result);
+    }
+    [Fact]
+    public void Cancel_FullWaitingList_GivesSlotToFirstInLine()
+    {
+        Scheduler scheduler = new Scheduler();
+        Appointment busy = new Appointment(1, 1, 2, 10 * 60);   //WaitingList w=new WaitingList();
+        scheduler.Cancel(1, 2, 10*60);
+        var result = busy.GetWaitingList().Dequeue();
+        Assert.Equal(2, result);
+        Assert.Equal(4, busy.GetWaitingList().GetCount());
     }
 }
     
