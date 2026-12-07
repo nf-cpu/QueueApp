@@ -60,5 +60,14 @@ public class SchedulerTests
         var result = rules.IsValidSlot(1, 940);
         Assert.True(result);
     }
-
+    [Theory]
+    //[InlineData(10 * 60,"10:00")]
+    [InlineData(9 * 60, "09:00")]
+    public void GetTimeText_ShowsHoursAndMinutes(int minute,string expected)
+    {
+        Appointment a=new Appointment(1, 1, 2, minute);
+         var result =a.GetTimeText();
+        Assert.Equal(expected,result);
+    }
 }
+    
