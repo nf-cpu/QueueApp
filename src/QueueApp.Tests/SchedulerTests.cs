@@ -67,5 +67,18 @@ public class SchedulerTests
         string result = appointmentTime.GetTimeText();
         Assert.Equal("09:00", result);
     }
-    
+    [Theory]
+    [InlineData(2000, 0)]
+    [InlineData(1440,0)]
+    [InlineData(1439, 30)]
+    [InlineData(60, 30)]
+    [InlineData(0, -1)]
+    public void CalculateFee_RightCalculationOfLateTime(int minutesBefore,int expected)
+    {
+        CancellationPolicy cancellationPolicy = new CancellationPolicy();
+
+        var result = cancellationPolicy.CalculateFee(minutesBefore);
+
+        Assert.Equal(expected, result);
+    }
 }
