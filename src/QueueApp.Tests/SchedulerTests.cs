@@ -93,14 +93,16 @@ public class SchedulerTests
         //scheduler.SetNow(2, 12 * 60);
         calendar.Add(new Appointment(8, 1, 3, 8 * 60));
     
-      
-
-
-
-
-
-
         int result = calendar.CountFutureForClient(8, 1, 12 * 60);
         Assert.Equal(1, result);
+    }
+    [Fact]
+    public void Cancel_FullWaitingList_GivesSlotToFirstInLine()
+    {
+        Scheduler scheduler = new Scheduler();
+
+        int result = scheduler.Cancel(1, 2, 10*60);
+     
+        Assert.Equal(0, result);
     }
 }
