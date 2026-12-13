@@ -60,5 +60,12 @@ public class SchedulerTests
         bool result = isValidSlot.IsValidSlot(1, 940);
         Assert.Equal(true, result);
     }
-   
+    [Fact]
+    public void GetTimeText_ShowsHoursAndMinutes()
+    {
+        var appointmentTime = new Appointment(234,1,2,540);
+        string result = appointmentTime.GetTimeText();
+        Assert.Equal("09:00", result);
+    }
+    
 }
