@@ -105,4 +105,14 @@ public class SchedulerTests
      
         Assert.Equal(0, result);
     }
+    [Fact]
+    public void Book_OtherClerkFreeAtSameTime_IsBooked()
+    {
+        Scheduler scheduler = new Scheduler();
+        int result = scheduler.Book(8, 2, 2, 9*60);
+        
+
+        Assert.Equal(BookingResult.Booked, result);
+    }
+    
 }

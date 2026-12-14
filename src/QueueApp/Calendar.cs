@@ -49,7 +49,7 @@ public class Calendar
         for (int i = 0; i < count; i++)
         {
             Appointment a = appointments[i];
-            if (a.GetDay() == day && a.GetMinute() == minute)
+            if (a.GetDay() == day && a.GetMinute() == minute&&a.GetClerk()==clerk)
             {
                 return a;
             }
