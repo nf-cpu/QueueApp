@@ -5,6 +5,7 @@ public class Program
     public static void Main(string[] args)
     {
         Scheduler scheduler = new Scheduler();
+       
         bool running = true;
 
         while (running)

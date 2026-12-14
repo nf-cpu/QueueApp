@@ -49,7 +49,7 @@ public class Calendar
         for (int i = 0; i < count; i++)
         {
             Appointment a = appointments[i];
-            if (a.GetDay() == day && a.GetMinute() == minute)
+            if (a.GetDay() == day && a.GetMinute() == minute&&a.GetClerk()==clerk)
             {
                 return a;
             }
@@ -63,10 +63,16 @@ public class Calendar
         for (int i = 0; i < count; i++)
         {
             Appointment a = appointments[i];
-            if (a.GetClientId() == clientId && a.GetDay() >= nowDay)
-            {
+            if (a.GetClientId() == clientId)
+                if(a.GetDay() > nowDay)
+                
+                {
                 result++;
-            }
+                }
+            else if (a.GetDay() == nowDay && a.GetMinute() >= nowMinute)
+                {
+                    result++;
+                }
         }
         return result;
     }

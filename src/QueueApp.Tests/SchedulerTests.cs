@@ -1,3 +1,5 @@
+using System.Runtime.ConstrainedExecution;
+
 namespace QueueApp.Tests;
 
 public class SchedulerTests
@@ -53,4 +55,64 @@ public class SchedulerTests
         var fee = scheduler.Cancel(2, 4, 8 * 60);
         Assert.Equal(-1, fee);
     }
+    [Fact]
+    public void Book_LastSlotOfDay_IsBooked()
+    {
+        var isValidSlot = new SlotRules();
+        bool result = isValidSlot.IsValidSlot(1, 940);
+        Assert.Equal(true, result);
+    }
+    [Fact]
+    public void GetTimeText_ShowsHoursAndMinutes()
+    {
+        var appointmentTime = new Appointment(234,1,2,540);
+        string result = appointmentTime.GetTimeText();
+        Assert.Equal("09:00", result);
+    }
+    [Theory]
+    [InlineData(2000, 0)]
+    [InlineData(1440,0)]
+    [InlineData(1439, 30)]
+    [InlineData(60, 30)]
+    [InlineData(0, -1)]
+    public void CalculateFee_RightCalculationOfLateTime(int minutesBefore,int expected)
+    {
+        CancellationPolicy cancellationPolicy = new CancellationPolicy();
+
+        var result = cancellationPolicy.CalculateFee(minutesBefore);
+
+        Assert.Equal(expected, result);
+    }
+    [Fact]
+    public void Book_PastAppointmentToday_DoesNotCountTowardLimit()
+    {
+        Scheduler scheduler = new Scheduler();
+        Calendar calendar = new Calendar(90);
+
+        calendar.Add(new Appointment(8, 1,1,9 * 60));
+        //scheduler.SetNow(2, 12 * 60);
+        calendar.Add(new Appointment(8, 1, 3, 8 * 60));
+    
+        int result = calendar.CountFutureForClient(8, 1, 12 * 60);
+        Assert.Equal(1, result);
+    }
+    [Fact]
+    public void Cancel_FullWaitingList_GivesSlotToFirstInLine()
+    {
+        Scheduler scheduler = new Scheduler();
+
+        int result = scheduler.Cancel(1, 2, 10*60);
+     
+        Assert.Equal(0, result);
+    }
+    [Fact]
+    public void Book_OtherClerkFreeAtSameTime_IsBooked()
+    {
+        Scheduler scheduler = new Scheduler();
+        int result = scheduler.Book(8, 2, 2, 9*60);
+        
+
+        Assert.Equal(BookingResult.Booked, result);
+    }
+    
 }
