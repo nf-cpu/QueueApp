@@ -21,6 +21,6 @@ public class SlotRules
         {
             return false;
         }
-        return minute + SlotLength < CloseTime;
+        return minute + SlotLength <= CloseTime;
     }
 }

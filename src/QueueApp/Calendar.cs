@@ -49,7 +49,7 @@ public class Calendar
         for (int i = 0; i < count; i++)
         {
             Appointment a = appointments[i];
-            if (a.GetDay() == day && a.GetMinute() == minute)
+            if (a.GetDay() == day && a.GetMinute() == minute&& a.GetClerk() == clerk)
             {
                 return a;
             }
@@ -60,10 +60,12 @@ public class Calendar
     public int CountFutureForClient(int clientId, int nowDay, int nowMinute)
     {
         int result = 0;
+        int nowTotalMinutes = nowDay * 1440 + nowMinute;
         for (int i = 0; i < count; i++)
         {
             Appointment a = appointments[i];
-            if (a.GetClientId() == clientId && a.GetDay() >= nowDay)
+            int appointmentTotalMinutes = a.GetDay() * 1440 + a.GetMinute();
+            if (a.GetClientId() == clientId && appointmentTotalMinutes > nowTotalMinutes)
             {
                 result++;
             }

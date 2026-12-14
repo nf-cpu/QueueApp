@@ -126,4 +126,26 @@ public class Scheduler
         }
         return fee;
     }
+    public int FindNextFreeSlot(int clerk, int day)
+    {
+        int nowTotal = nowDay * MinutesPerDay + nowMinute;
+
+        for (int minute = 8 * 60; minute <= 15 * 60 + 40; minute += 20)
+        {
+            int slotTotal = day * MinutesPerDay + minute;
+
+            if (slotTotal <= nowTotal)
+            {
+                continue;
+            }
+
+            if (calendar.FindAt(clerk, day, minute) == null)
+            {
+                return minute;
+            }
+        }
+
+        return -1;
+    }
+
 }
